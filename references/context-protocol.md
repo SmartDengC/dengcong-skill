@@ -4,7 +4,7 @@
 > **具体工具名称、参数和返回字段以 DengCong OS 实际交付的接口为准**；
 > DengCong OS 接口演进后更新本文，但 SKILL.md 的工作流规则不依赖具体字段名。
 
-- MCP 端点：`https://ai.vdcc.cn/mcp`（Streamable HTTP）
+- MCP 端点：`https://ai.vdcc.cn:8443/mcp`（Streamable HTTP）
 - 凭据：如启用客户端凭据，通过环境变量注入（见 [usage-examples.md](usage-examples.md)），不得硬编码
 - 服务性质：只读为主；写入类工具需本人显式授权
 

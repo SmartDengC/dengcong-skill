@@ -34,7 +34,7 @@ DengCong OS MCP 服务检索最新正式认知。
 
 1. **安装 Skill**：clone 本仓库，把 `SKILL.md` 与 `references/` 复制/软链到宿主 skill 目录
    （各宿主路径见 [references/usage-examples.md](references/usage-examples.md#1-skill-安装每个宿主一次)）。
-2. **连接 MCP**：在宿主中配置 DengCong OS 端点 `https://ai.vdcc.cn/mcp`
+2. **连接 MCP**：在宿主中配置 DengCong OS 端点 `https://ai.vdcc.cn:8443/mcp`
    （各宿主配置片段见 [references/usage-examples.md](references/usage-examples.md#2-mcp-服务连接每个宿主一次)）。
 
 ## 配置
@@ -42,7 +42,7 @@ DengCong OS MCP 服务检索最新正式认知。
 凭据只用环境变量或凭据管理器，不提交真实 Token、数据库地址及私有认知内容：
 
 ```bash
-export DENGCONG_MCP_URL="https://ai.vdcc.cn/mcp"
+export DENGCONG_MCP_URL="https://ai.vdcc.cn:8443/mcp"
 export DENGCONG_MCP_TOKEN=""   # 仅在启用客户端凭据时设置
 ```
 

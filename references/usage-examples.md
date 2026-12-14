@@ -5,7 +5,7 @@
 > 1. **Skill 安装**：把本仓库的 SKILL.md（及 references/）放进宿主 Agent 的 skill 目录。
 >    Skill 只负责引导 Agent 何时查询、如何使用结果。
 > 2. **MCP 服务连接**：在宿主 Agent 中配置 DengCong OS MCP 端点
->    `https://ai.vdcc.cn/mcp`。没有这一步，Skill 触发后无工具可调，只能降级。
+>    `https://ai.vdcc.cn:8443/mcp`。没有这一步，Skill 触发后无工具可调，只能降级。
 >
 > 凭据一律使用环境变量或凭据管理器。**不要把真实 Token、数据库地址或私有认知内容
 > 提交到任何仓库。**
@@ -16,7 +16,7 @@
 
 ```bash
 # 凭据管理（示例：shell profile 或 1Password CLI 等Secrets 工具注入）
-export DENGCONG_MCP_URL="https://ai.vdcc.cn/mcp"
+export DENGCONG_MCP_URL="https://ai.vdcc.cn:8443/mcp"
 export DENGCONG_MCP_TOKEN=""   # 仅在服务启用客户端凭据时设置；留空表示匿名只读
 ```
 
@@ -79,7 +79,7 @@ claude mcp add --transport http dengcong-os "$DENGCONG_MCP_URL" \
 
 ```toml
 [mcp_servers.dengcong-os]
-url = "https://ai.vdcc.cn/mcp"
+url = "https://ai.vdcc.cn:8443/mcp"
 # 启用客户端凭据时（真实 token 放环境变量，勿写入此文件）：
 # http_headers = { "Authorization" = "Bearer <from-env>" }
 ```
@@ -92,9 +92,10 @@ url = "https://ai.vdcc.cn/mcp"
     "servers": {
       "dengcong-os": {
         "type": "remote",
-        "url": "https://ai.vdcc.cn/mcp",
+        "url": "https://ai.vdcc.cn:8443/mcp",
+        "oauth": false,
         "headers": {
-          "Authorization": "Bearer ${DENGCONG_MCP_TOKEN}"
+          "Authorization": "Bearer {env:DENGCONG_MCP_TOKEN}"
         }
       }
     }
@@ -102,6 +103,9 @@ url = "https://ai.vdcc.cn/mcp"
 }
 ```
 
+> OpenCode 用 `{env:NAME}` 插值（不支持 shell 的 `$NAME`）；
+> 网关为 Bearer 头凭据时必须 `"oauth": false`，否则会一直等待 OAuth 登录。
+> Token 需在启动 OpenCode 前导出（如写入 shell profile）。
 > 本地开发亦可走 stdio：`command: ["uv", "--directory", "<dengcong-os>", "run",
 > "--env-file", ".env", "python", "-m", "app.mcp_server"]`。
 
